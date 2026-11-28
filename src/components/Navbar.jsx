@@ -1,232 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { Download, Menu, X, Code } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ onDownloadResume }) {
+const links = [
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Contact', href: '#contact' }
+];
+
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {}
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+    >
+      {dark ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
+  );
+}
+
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-
-      const sections = ['hero', 'projects', 'skills', 'experience', 'contact'];
-      const scrollPos = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const navLinks = [
-    { name: 'About', href: '#hero' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
-  ];
 
   return (
     <header
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: 'var(--nav-height)',
-        zIndex: 1000,
-        transition: 'all 0.3s ease',
-        background: scrolled ? 'rgba(9, 13, 22, 0.85)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid transparent',
-        display: 'flex',
-        alignItems: 'center'
-      }}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
+        scrolled || open
+          ? 'border-zinc-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/85'
+          : 'border-transparent'
+      }`}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        
-        {/* Brand Logo */}
-        <a 
-          href="#hero" 
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '10px', 
-            textDecoration: 'none',
-            color: 'white',
-            fontWeight: 800,
-            fontSize: '1.4rem',
-            fontFamily: 'var(--font-heading)'
-          }}
-        >
-          <div 
-            style={{ 
-              width: '38px', 
-              height: '38px', 
-              borderRadius: '10px', 
-              background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 15px rgba(99, 102, 241, 0.4)'
-            }}
-          >
-            <Code size={20} color="#fff" />
-          </div>
-          <span>
-            MI<span style={{ color: 'var(--primary)' }}>.</span>
+      <nav className="container-page flex h-16 items-center justify-between">
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white dark:bg-white dark:text-zinc-900">
+            MI
           </span>
+          <span className="text-sm font-semibold tracking-tight">{personalInfo.name}</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav style={{ display: 'none', gap: '32px', alignItems: 'center' }} className="desktop-nav">
-          {navLinks.map((link) => {
-            const sectionKey = link.href.substring(1);
-            const isActive = activeSection === sectionKey;
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                style={{
-                  position: 'relative',
-                  textDecoration: 'none',
-                  fontSize: '0.95rem',
-                  fontWeight: isActive ? 600 : 500,
-                  color: isActive ? '#ffffff' : 'var(--text-muted)',
-                  transition: 'color 0.2s ease',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                {link.name}
-                {isActive && (
-                  <span
-                    style={{
-                      position: 'absolute',
-                      bottom: '-6px',
-                      left: 0,
-                      width: '100%',
-                      height: '2px',
-                      background: 'linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%)',
-                      borderRadius: '2px'
-                    }}
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* CTA Resume Download Button */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '16px' }} className="desktop-nav">
-          <button
-            onClick={onDownloadResume}
-            className="btn btn-primary btn-glow"
-            style={{ padding: '10px 20px', fontSize: '0.88rem' }}
-          >
-            <Download size={16} />
-            <span>Resume</span>
-          </button>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="mobile-toggle"
-          aria-label="Toggle menu"
-          style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            color: '#fff',
-            padding: '10px',
-            borderRadius: '10px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 'var(--nav-height)',
-            left: 0,
-            width: '100%',
-            background: 'rgba(15, 23, 42, 0.96)',
-            backdropFilter: 'blur(20px)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '18px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
-            animation: 'fadeIn 0.3s ease-out forwards'
-          }}
-        >
-          {navLinks.map((link) => (
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
             <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{
-                textDecoration: 'none',
-                color: '#fff',
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px 0',
-                borderBottom: '1px solid rgba(255,255,255,0.05)'
-              }}
+              key={l.href}
+              href={l.href}
+              className="rounded-lg px-3 py-2 text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
-              <span>{link.name}</span>
+              {l.name}
             </a>
           ))}
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onDownloadResume();
-            }}
-            className="btn btn-primary"
-            style={{ width: '100%', marginTop: '10px' }}
+          <div className="mx-2 h-5 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <ThemeToggle />
+          <a
+            href={personalInfo.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="ml-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
-            <Download size={18} />
-            <span>Download Resume</span>
+            Résumé
+          </a>
+        </div>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      )}
+      </nav>
 
-      <style>{`
-        @media (min-width: 850px) {
-          .desktop-nav {
-            display: flex !important;
-          }
-          .mobile-toggle {
-            display: none !important;
-          }
-        }
-      `}</style>
+      {open && (
+        <div className="container-page pb-5 md:hidden">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-3 text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900"
+            >
+              {l.name}
+            </a>
+          ))}
+          <a
+            href={personalInfo.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 block rounded-lg bg-zinc-900 px-4 py-3 text-center text-sm font-medium text-white dark:bg-white dark:text-zinc-900"
+          >
+            Résumé
+          </a>
+        </div>
+      )}
     </header>
   );
 }

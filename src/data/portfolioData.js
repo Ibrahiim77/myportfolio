@@ -1,200 +1,201 @@
 export const personalInfo = {
-  name: "Muhammad Ibrahim",
-  shortTitle: "Full-Stack & Web Developer",
-  tagline: "Building dynamic, scalable, and intuitive web experiences.",
-  bio: "Software Engineering Student with hands-on full-stack development experience. Passionate about building real-time applications, sleek user interfaces, and robust backend systems using React, Node.js, Express, and Databases.",
+  name: "Muhammad Ibrahim Shaikh",
+  shortName: "Ibrahim",
+  role: "Full-Stack Software Engineer",
+  location: "Karachi, Pakistan",
+  headline: "I build reliable web and mobile applications, end to end.",
+  intro:
+    "Final-year Software Engineering student at SZABIST and currently interning at Alliancez. I work across the stack — React, Tailwind and Flutter on the frontend; Node.js, Express and MySQL on the backend — with a focus on secure auth, clean data models and fast queries.",
+  stats: [
+    { value: "2", label: "Internships" },
+    { value: "7", label: "Projects built" },
+    { value: "2027", label: "BS SE graduate" }
+  ],
   email: "ibrahimjkxd@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohammad-ibrahim77/",
   github: "https://github.com/ibrahiim77",
   resumeUrl: "/resume.pdf",
-  stats: [
-    { label: "Projects Completed", value: "6+" },
-    { label: "Internship Experience", value: "8 Weeks" },
-    { label: "Tech Stack Tools", value: "12+" },
-    { label: "Code Quality & UI", value: "100%" }
+  now: [
+    { label: "Working", value: "Intern at Alliancez (Pvt) Ltd" },
+    { label: "Studying", value: "BS Software Engineering, SZABIST" },
+    { label: "Graduating", value: "2027" },
+    { label: "Based in", value: "Karachi, Pakistan" }
   ]
 };
+
+export const experienceData = [
+  {
+    role: "Software Engineering Intern",
+    company: "Alliancez (Pvt) Ltd",
+    initials: "A",
+    period: "Sep 2026 — Dec 2026",
+    current: true,
+    location: "Karachi",
+    points: [
+      "Build and maintain interactive user interfaces with JavaScript and React.js.",
+      "Implement server-side logic and application features in Node.js.",
+      "Model data and run database operations through Sequelize ORM.",
+      "Debug and resolve application issues alongside the development team."
+    ],
+    stack: ["React.js", "JavaScript", "Node.js", "Sequelize"]
+  },
+  {
+    role: "Software Engineering Intern",
+    company: "Al-Khidmat Foundation",
+    initials: "AK",
+    period: "Jul 2025 — Sep 2025",
+    current: false,
+    location: "Karachi",
+    points: [
+      "Built a full-stack Board Room & Vehicle Reservation Portal used across departments.",
+      "Wrote secure backend APIs and optimised MySQL queries for real-time tracking.",
+      "Worked with the IT team to simplify scheduling workflows and the booking experience."
+    ],
+    stack: ["Node.js", "Express", "MySQL", "JavaScript"],
+    link: {
+      label: "Certificate",
+      href: "https://www.linkedin.com/posts/mohammad-ibrahim77_internship-softwareengineering-experience-activity-7387472709187686402-muIK/"
+    }
+  }
+];
 
 export const projectsData = [
   {
     id: "connecthub",
     title: "ConnectHub",
-    subtitle: "Full-Stack Real-Time Communication Platform",
-    category: "Full Stack",
+    kind: "Real-time chat platform",
     featured: true,
-    badge: "Featured Project",
-    description: "ConnectHub is a full-stack real-time messaging platform built to deliver seamless instant communication, user authentication, and real-time status updates.",
-    longDescription: "Designed with modern software engineering practices, ConnectHub enables users to create chat channels, exchange real-time messages with low latency, manage profile preferences, and stay connected across devices. Features a clean dark glassmorphism dashboard, WebSocket handlers, secure JWT authentication, and database persistence.",
-    techStack: ["React.js", "Node.js", "Express.js", "Socket.io", "MongoDB", "CSS3 / Modern UI", "REST APIs"],
-    keyFeatures: [
-      "⚡ Real-time instant messaging powered by WebSockets / Socket.io",
-      "🔒 Secure User Authentication & JWT session handling",
-      "🎨 Modern responsive UI with dark glassmorphism styling",
-      "💬 Dynamic chat channels & private messaging streams",
-      "🌐 Real-time online/offline user status indicator",
-      "⚡ Fast API endpoints & optimized database query execution"
+    summary:
+      "Full-stack messaging app with chat channels, private messages and live online/offline presence over WebSockets.",
+    details: [
+      "Socket.io for low-latency messaging and presence updates",
+      "JWT-based authentication and session handling",
+      "REST API on Express with MongoDB persistence"
     ],
-    links: {
-      demo: "https://connect-hub-client-theta.vercel.app"
-    }
+    stack: ["React", "Node.js", "Express", "Socket.io", "MongoDB"],
+    links: [{ label: "Live demo", href: "https://connect-hub-client-theta.vercel.app" }]
+  },
+  {
+    id: "netmanager",
+    title: "NetManager",
+    kind: "IPAM & network management",
+    featured: true,
+    summary:
+      "Web app for managing IPv4 subnets, VLANs, devices, DHCP and ACL policies — with a custom IPv4 engine underneath.",
+    details: [
+      "CIDR range maths, subnet-overlap checks and VLSM allocation",
+      "Real-time IP conflict detection and utilisation alerts",
+      "Interactive SVG network topology and native ping diagnostics",
+      "JWT role-based auth and a full audit log"
+    ],
+    stack: ["Full-stack", "IPv4 / CIDR", "SVG", "JWT", "RBAC"],
+    links: [{ label: "Source code", href: "https://github.com/Ibrahiim77/NetManager" }]
+  },
+  {
+    id: "medicare",
+    title: "Medicare",
+    kind: "Healthcare mobile app",
+    featured: false,
+    summary:
+      "Flutter app with separate patient, doctor and admin portals and appointment booking that validates schedules in real time.",
+    details: [
+      "Node.js/Express REST API backed by MySQL",
+      "JWT sessions with encrypted local token storage",
+      "Role-based access control across three portals",
+      "Provider for state management and offline caching"
+    ],
+    stack: ["Flutter", "Dart", "Node.js", "MySQL", "Provider"],
+    links: [{ label: "View on LinkedIn", href: "https://lnkd.in/p/dKyr2wg6" }]
   },
   {
     id: "alkhidmat-reservation",
-    title: "Al-Khidmat Board & Vehicle Reservation System",
-    subtitle: "8-Week Internship System at Al-Khidmat",
-    category: "Full Stack",
+    title: "Board Room & Vehicle Reservations",
+    kind: "Internal tool · Al-Khidmat",
     featured: false,
-    badge: "Internship Project",
-    description: "Built during an 8-week software engineering internship at Al-Khidmat. Managed vehicle allocations and board meeting reservations across multiple departments.",
-    longDescription: "Collaborated with the IT team to design secure backend REST APIs and optimize database queries. Ensured real-time reservation tracking, department approval workflows, and seamless user experience.",
-    techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "MySQL", "Express.js"],
-    keyFeatures: [
-      "🚗 Real-time vehicle reservation tracking",
-      "🏢 Boardroom scheduling with conflict detection",
-      "⚡ Optimized SQL queries for fast lookup",
-      "🔐 Multi-department role authorization",
-      "📜 Verified Internship Certificate available on LinkedIn"
+    summary:
+      "Booking portal for meeting rooms and vehicles across departments, with conflict detection and approval flows.",
+    details: [
+      "Clash detection for rooms and vehicles",
+      "Department-level authorisation",
+      "Indexed MySQL queries for quick lookups"
     ],
-    links: {
-      certificate: "https://www.linkedin.com/posts/mohammad-ibrahim77_internship-softwareengineering-experience-activity-7387472709187686402-muIK/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEcT83YBFjTIWvipRbRwpTL5DBMGfnK9y7I"
-    }
+    stack: ["Node.js", "Express", "MySQL", "JavaScript"],
+    links: []
   },
   {
     id: "crypto-wallet-ui",
-    title: "Crypto Wallet UI/UX Design",
-    subtitle: "Figma Prototype & Interactive Interface",
-    category: "UI/UX",
+    title: "Crypto Wallet",
+    kind: "UI/UX prototype",
     featured: false,
-    badge: "Figma Prototype",
-    description: "Designed an intuitive, secure user interface for a crypto wallet mobile/web app featuring live balance tracking and seamless crypto transfers.",
-    longDescription: "Created comprehensive wireframes, user flows, and interactive prototypes focusing on user experience, accessibility, transaction history, and responsive layout.",
-    techStack: ["Figma", "UI/UX Design", "Wireframing", "Prototyping", "User Experience"],
-    keyFeatures: [
-      "📊 Interactive real-time balance tracking dashboard",
-      "🔄 Send/Receive cryptocurrency transaction flow",
-      "📱 Mobile-first responsive layout with dark aesthetics",
-      "🎯 Accessible components & intuitive micro-interactions"
-    ],
-    links: {
-      figma: "https://www.figma.com/proto/8mGhiA8bSt7852TmBx8j7M/Cryptooo-1-?node-id=45-23&starting-point-node-id=45%3A23&t=JJkO6yX0ua9pQw2k-1"
-    }
+    summary:
+      "Figma prototype for a mobile crypto wallet: balance dashboard, send/receive flows and transaction history.",
+    details: ["Wireframes, user flows and a clickable prototype", "Mobile-first, dark interface"],
+    stack: ["Figma", "Prototyping"],
+    links: [
+      {
+        label: "Prototype",
+        href: "https://www.figma.com/proto/8mGhiA8bSt7852TmBx8j7M/Cryptooo-1-?node-id=45-23&starting-point-node-id=45%3A23"
+      }
+    ]
   },
   {
     id: "weather-forecast-app",
-    title: "Weather Forecast Application",
-    subtitle: "Java Swing Desktop App + Open-Meteo API",
-    category: "Java & APIs",
+    title: "Weather Desktop App",
+    kind: "Java Swing + Open-Meteo",
     featured: false,
-    badge: "Desktop Application",
-    description: "Desktop application built with Java Swing that integrates Open-Meteo API to fetch real-time weather, temperature, humidity, and wind speeds.",
-    longDescription: "Implements asynchronous HTTP requests to fetch live weather data, JSON parsing, dynamic icon renders, and custom Java Swing graphics for smooth desktop UX.",
-    techStack: ["Java", "Java Swing", "REST API", "JSON", "Open-Meteo API"],
-    keyFeatures: [
-      "🌤 Live weather metrics (Temperature, Wind speed, Humidity)",
-      "🔍 Instant location lookup & API data parsing",
-      "🖥 Custom desktop interface with Java Swing",
-      "⚡ Lightweight execution and instant response"
-    ],
-    links: {
-      demo: "https://www.linkedin.com/posts/mohammad-ibrahim77_excited-to-share-a-java-swing-weather-app-activity-7333535569773309952-ncCC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEcT83YBFjTIWvipRbRwpTL5DBMGfnK9y7I"
-    }
+    summary:
+      "Desktop app that pulls live temperature, humidity and wind data from the Open-Meteo API and renders it in a custom Swing UI.",
+    details: ["Async HTTP requests and JSON parsing", "Custom Swing components"],
+    stack: ["Java", "Swing", "REST API"],
+    links: [
+      {
+        label: "Walkthrough",
+        href: "https://www.linkedin.com/posts/mohammad-ibrahim77_excited-to-share-a-java-swing-weather-app-activity-7333535569773309952-ncCC"
+      }
+    ]
   },
   {
     id: "clothing-ecommerce",
-    title: "Clothing E-Commerce Website",
-    subtitle: "Pure HTML5 & CSS3 Responsive Shop",
-    category: "Web Dev",
+    title: "Clothing Store",
+    kind: "Responsive storefront",
     featured: false,
-    badge: "E-Commerce",
-    description: "Responsive e-commerce frontend built from scratch using clean HTML5 & modern CSS3 layouts featuring homepage, catalog, and contact modules.",
-    longDescription: "Focused on clean UI layout, CSS Grid/Flexbox responsiveness, product showcase cards, interactive navigation, and cross-device compatibility.",
-    techStack: ["HTML5", "CSS3", "Flexbox", "CSS Grid", "Responsive Design"],
-    keyFeatures: [
-      "🛍 Interactive product catalog showcase",
-      "📱 Fully responsive cross-device layout",
-      "✨ Custom CSS hover effects and card designs",
-      "🌐 Deployed on GitHub Pages"
-    ],
-    links: {
-      demo: "https://ibrahiim77.github.io/Clothing-Web/"
-    }
+    summary: "Hand-written HTML and CSS storefront with a product catalogue, built with Grid and Flexbox.",
+    details: ["Responsive layout without frameworks", "Deployed on GitHub Pages"],
+    stack: ["HTML", "CSS"],
+    links: [{ label: "Live site", href: "https://ibrahiim77.github.io/Clothing-Web/" }]
   }
 ];
 
-export const skillsCategories = [
+export const skillGroups = [
   {
-    title: "Programming Languages",
-    icon: "Code2",
-    skills: [
-      { name: "JavaScript (ES6+)", level: 90 },
-      { name: "Java", level: 85 },
-      { name: "C Language", level: 80 },
-      { name: "C# / .NET", level: 75 }
-    ]
+    title: "Frontend",
+    items: ["React.js", "Tailwind CSS", "Flutter (Dart)", "JavaScript (ES6+)", "HTML & CSS", "Figma"]
   },
   {
-    title: "Web & Frameworks",
-    icon: "Layout",
-    skills: [
-      { name: "React.js", level: 88 },
-      { name: "Node.js & Express", level: 85 },
-      { name: "HTML5 / CSS3", level: 95 },
-      { name: "RESTful APIs", level: 90 }
-    ]
+    title: "Backend & data",
+    items: ["Node.js", "Express", "REST APIs", "MySQL", "MongoDB", "Sequelize ORM"]
   },
   {
-    title: "Databases & Storage",
-    icon: "Database",
-    skills: [
-      { name: "MySQL", level: 85 },
-      { name: "MongoDB", level: 80 },
-      { name: "SQL Querying", level: 88 }
-    ]
+    title: "Foundations",
+    items: ["Object-oriented programming", "Data structures & algorithms", "Computer networking", "Information security"]
   },
   {
-    title: "Tools & Design",
-    icon: "Wrench",
-    skills: [
-      { name: "Git & GitHub", level: 88 },
-      { name: "Figma (UI/UX)", level: 82 },
-      { name: "VS Code", level: 95 },
-      { name: "Postman", level: 85 }
-    ]
-  },
-  {
-    title: "Core Concepts",
-    icon: "Brain",
-    skills: [
-      { name: "Object-Oriented Programming (OOP)", level: 92 },
-      { name: "Data Structures & Algorithms", level: 85 },
-      { name: "Software Architecture", level: 80 },
-      { name: "Database Design", level: 85 }
-    ]
-  },
-  {
-    title: "Languages Spoken",
-    icon: "Languages",
-    skills: [
-      { name: "English (Professional)", level: 90 },
-      { name: "Urdu (Native / Fluent)", level: 100 },
-      { name: "Sindhi (Fluent)", level: 95 }
-    ]
+    title: "Also",
+    items: ["Java", "C", "C#", "Git & GitHub", "Postman"]
   }
 ];
 
-export const experienceData = [
-  {
-    role: "Software Engineering Intern",
-    company: "Al-Khidmat Foundation",
-    duration: "8 Weeks Internship",
-    location: "Karachi, Pakistan",
-    description: "Designed and developed the Board and Vehicle Reservation System to optimize resource scheduling across multiple organization departments.",
-    achievements: [
-      "Collaborated with IT engineering team to build secure backend REST APIs with Node.js and Express.",
-      "Optimized MySQL database queries, reducing reservation processing latency.",
-      "Implemented real-time reservation tracking with conflict detection for meeting rooms and vehicles.",
-      "Awarded official internship completion certificate for technical excellence."
-    ],
-    certificateUrl: "https://www.linkedin.com/posts/mohammad-ibrahim77_internship-softwareengineering-experience-activity-7387472709187686402-muIK/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEcT83YBFjTIWvipRbRwpTL5DBMGfnK9y7I"
-  }
-];
+export const tailwindNote = {
+  title: "Why Tailwind CSS",
+  body:
+    "Most of my recent UI work is in Tailwind. Utility classes keep styling next to the markup, so components are easy to read and move around, and a small set of design tokens keeps colour, type and spacing consistent. This site itself is built with React and Tailwind CSS v4 — fonts, accent colour and the light/dark theme are all configured through Tailwind, with no separate stylesheets.",
+  points: ["Utility-first workflow", "Responsive by default", "Theme tokens with @theme", "Class-based dark mode"]
+};
+
+export const education = {
+  degree: "BS Software Engineering",
+  school: "SZABIST, Karachi",
+  period: "2023 — 2027"
+};
+
+export const certificates = ["Scrum Fundamentals", "Business Analysis Fundamentals"];

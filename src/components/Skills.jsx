@@ -1,117 +1,104 @@
 import React from 'react';
-import { skillsCategories } from '../data/portfolioData';
-import { Code2, Layout, Database, Wrench, Brain, Languages } from 'lucide-react';
+import { Award, Code2, Layers, Server, Wrench, GraduationCap } from 'lucide-react';
+import Section from './Section';
+import { skillGroups, tailwindNote, education, certificates } from '../data/portfolioData';
+
+const groupIcons = [Code2, Server, Layers, Wrench];
+
+function TailwindLogo({ className }) {
+  return (
+    <svg viewBox="0 0 54 33" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M27 0c-7.2 0-11.7 3.6-13.5 10.8 2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C30.744 13.09 33.808 16.2 40.5 16.2c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C36.756 3.11 33.692 0 27 0zM13.5 16.2C6.3 16.2 1.8 19.8 0 27c2.7-3.6 5.85-4.95 9.45-4.05 2.054.514 3.522 2.004 5.147 3.653C17.244 29.29 20.308 32.4 27 32.4c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C23.256 19.31 20.192 16.2 13.5 16.2z"
+      />
+    </svg>
+  );
+}
+
+const card = 'rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/50';
 
 export default function Skills() {
-  const getIcon = (iconName) => {
-    switch (iconName) {
-      case 'Code2': return <Code2 size={22} color="var(--primary)" />;
-      case 'Layout': return <Layout size={22} color="var(--secondary)" />;
-      case 'Database': return <Database size={22} color="var(--accent-cyan)" />;
-      case 'Wrench': return <Wrench size={22} color="var(--accent-emerald)" />;
-      case 'Brain': return <Brain size={22} color="#f59e0b" />;
-      case 'Languages': return <Languages size={22} color="#ec4899" />;
-      default: return <Code2 size={22} />;
-    }
-  };
-
   return (
-    <section id="skills" className="section-padding" style={{ position: 'relative', zIndex: 2 }}>
-      <div className="container">
-        
-        {/* Section Header */}
-        <div className="section-header">
-          <div className="section-tag" style={{ background: 'rgba(6, 182, 212, 0.1)', borderColor: 'rgba(6, 182, 212, 0.3)', color: '#38bdf8' }}>
-            <Brain size={16} />
-            <span>TECHNICAL PROFICIENCY</span>
-          </div>
-          <h2 className="section-title">
-            Skills & <span className="gradient-text-cyan">Competencies</span>
-          </h2>
-          <p className="section-description">
-            A comprehensive overview of programming languages, web stacks, database management, development tools, and core computer science principles.
-          </p>
-        </div>
-
-        {/* Skills Category Grid */}
-        <div 
-          style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-            gap: '28px' 
-          }}
-        >
-          {skillsCategories.map((category, idx) => (
-            <div
-              key={idx}
-              className="glass-card"
-              style={{
-                padding: '30px',
-                background: 'rgba(17, 24, 39, 0.65)'
-              }}
-            >
-              {/* Category Header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <div 
-                  style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                >
-                  {getIcon(category.icon)}
-                </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>
-                  {category.title}
-                </h3>
+    <Section
+      id="skills"
+      eyebrow="Skills"
+      title="Tools I work with"
+      description="The stack I reach for day to day, plus the computer-science foundations behind it."
+      className="border-t border-zinc-200 dark:border-zinc-800"
+    >
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {skillGroups.map((group, i) => {
+          const Icon = groupIcons[i] ?? Code2;
+          return (
+            <div key={group.title} className={card}>
+              <div className="flex items-center gap-2.5">
+                <Icon size={18} className="text-accent" />
+                <h3 className="font-semibold">{group.title}</h3>
               </div>
-
-              {/* Skills Progress Bars */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                {category.skills.map((skill, sIdx) => (
-                  <div key={sIdx}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.92rem', fontWeight: 600 }}>
-                      <span style={{ color: 'var(--text-main)' }}>{skill.name}</span>
-                      <span style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>{skill.level}%</span>
-                    </div>
-
-                    <div 
-                      style={{ 
-                        width: '100%', 
-                        height: '8px', 
-                        background: 'rgba(255, 255, 255, 0.08)', 
-                        borderRadius: 'var(--radius-full)', 
-                        overflow: 'hidden' 
-                      }}
-                    >
-                      <div 
-                        style={{ 
-                          width: `${skill.level}%`, 
-                          height: '100%', 
-                          background: category.title.includes('Language') && !category.title.includes('Spoken')
-                            ? 'linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%)'
-                            : category.title.includes('Web')
-                            ? 'linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%)'
-                            : 'linear-gradient(90deg, #10b981 0%, #06b6d4 100%)',
-                          borderRadius: 'var(--radius-full)',
-                          transition: 'width 1s ease-in-out'
-                        }}
-                      />
-                    </div>
-                  </div>
+              <ul className="mt-4 space-y-2 text-[15px] text-zinc-600 dark:text-zinc-400">
+                {group.items.map((item) => (
+                  <li key={item} className={item === 'Tailwind CSS' ? 'font-medium text-zinc-900 dark:text-zinc-100' : ''}>
+                    {item}
+                  </li>
                 ))}
-              </div>
-
+              </ul>
             </div>
-          ))}
-        </div>
-
+          );
+        })}
       </div>
-    </section>
+
+      {/* Tailwind CSS spotlight */}
+      <div className="mt-5 overflow-hidden rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-6 sm:p-8 dark:border-sky-900/60 dark:from-sky-950/40 dark:to-zinc-900/50">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-lg bg-white shadow-sm ring-1 ring-sky-100 dark:bg-zinc-900 dark:ring-sky-900">
+                <TailwindLogo className="h-4 w-auto text-sky-500" />
+              </div>
+              <h3 className="text-xl font-semibold tracking-tight">{tailwindNote.title}</h3>
+            </div>
+            <p className="mt-4 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400">{tailwindNote.body}</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-2 lg:w-80">
+            {tailwindNote.points.map((p) => (
+              <li
+                key={p}
+                className="rounded-lg border border-sky-100 bg-white/80 px-3 py-2 text-sm font-medium text-zinc-700 dark:border-sky-900/60 dark:bg-zinc-900/60 dark:text-zinc-300"
+              >
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className={card}>
+          <div className="flex items-center gap-2.5">
+            <GraduationCap size={18} className="text-accent" />
+            <h3 className="font-semibold">Education</h3>
+          </div>
+          <p className="mt-4 font-medium">{education.degree}</p>
+          <p className="text-[15px] text-zinc-600 dark:text-zinc-400">{education.school}</p>
+          <p className="mt-1 font-mono text-xs text-zinc-500">{education.period}</p>
+        </div>
+        <div className={card}>
+          <div className="flex items-center gap-2.5">
+            <Award size={18} className="text-accent" />
+            <h3 className="font-semibold">Certifications</h3>
+          </div>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            {certificates.map((c) => (
+              <li key={c} className="flex items-center justify-between gap-4">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
   );
 }
